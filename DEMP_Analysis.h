@@ -120,7 +120,7 @@ void ePIC_Plot(Double_t TextXPos, Double_t TextYPos, Double_t LogoXPos, Double_t
   Text_com.SetTextFont(42);
   Text_com.SetTextAlign(13);  //align at top
   Text_com.DrawLatexNDC(TextXPos,TextYPos-0.04,Form("e+p, %s(e)x%s(p)", ((TObjString *)((BeamE.Tokenize("on"))->At(0)))->String().Data(), ((TObjString *)((BeamE.Tokenize("on"))->At(1)))->String().Data()));
-  Text_com.DrawLatexNDC(TextXPos,TextYPos-0.08,"25.10.2 Campaign");
+  Text_com.DrawLatexNDC(TextXPos,TextYPos-0.08,"25.12.0 Campaign");
   Text_com.DrawLatexNDC(TextXPos,TextYPos-0.12,"DEMPgen 1.2.4");
   Text_com.DrawLatexNDC(TextXPos,TextYPos-0.16,"DEMP ep#rightarrow e'n#pi^{+}");
   TLatex Text_ePIC;
@@ -915,6 +915,13 @@ void WriteResultsPDF(TString OutDir, TString InBeamE, TString InDate, TString In
     tmpHist2D->GetZaxis()->SetLabelSize(0.04);
     tmpHist2D->Draw("colz");
     c_y_Result_2D->Print(Outpdf);
+    TCanvas* c_yDA_Result_2D = new TCanvas("c_yDA_Result_2D", "yDA 2D", 100, 0, 2560, 1920);
+    tmpHist2D=((TH2D*)gDirectory->FindObject("h2_Result_DEMPyDA"));
+    tmpHist2D->GetXaxis()->SetTitleOffset(1);
+    tmpHist2D->GetYaxis()->SetTitleOffset(1.1);
+    tmpHist2D->GetZaxis()->SetLabelSize(0.04);
+    tmpHist2D->Draw("colz");
+    c_y_Result_2D->Print(Outpdf);
     TCanvas* c_t_Result_2D = new TCanvas("c_t_Result_2D", "t 2D", 100, 0, 2560, 1920);
     tmpHist2D=((TH2D*)gDirectory->FindObject("h2_Result_DEMPt"));
     tmpHist2D->GetXaxis()->SetTitleOffset(1);
@@ -1619,6 +1626,42 @@ void WritePlotsQA(TString OutDir, TString InBeamE, TString InDate, TString InBea
     c_t_Result_2D_Q2_3->SetLogz();
     ePIC_Plot(0.18, 0.88, 0.65, 0.8, InBeamE);
     c_t_Result_2D_Q2_3->Print(Form("%s/PaperPlots/%s_t_Comp_2D_Q2_20_35.png", OutDir.Data(), InBeamE.Data()));
+    // 17/12/25 - Add y distribution plots
+    TCanvas* c_Result_1D_y = new TCanvas("c_Result_y", "y 1D", 100, 0, 2560, 1920);
+    tmpHist1D=((TH1D*)gDirectory->FindObject("h1_Result_DEMP_yDA_PreCut"));
+    tmpHist1D->SetTitle("");
+    tmpHist1D->Draw("hist");
+    gPad->Update();
+    TLine *yHigh = new TLine(0.01, 0, 0.01, gPad->GetUymax());
+    yHigh->SetLineColor(kP6Red);
+    yHigh->SetLineWidth(8);
+    yHigh->SetLineStyle(kDashed);
+    yHigh->Draw("same");
+    ePIC_Plot(0.25, 0.88, 0.65, 0.8, InBeamE);
+    c_Result_1D_y->Print(Form("%s/PaperPlots/%s_y.png", OutDir.Data(), InBeamE.Data()));
+    TCanvas* c_Result_2D_y = new TCanvas("c_Result_2D_y", "y 2D", 100, 0, 2560, 1920);
+    tmpHist2D=((TH2D*)gDirectory->FindObject("h2_Result_DEMPy"));
+    tmpHist2D->GetXaxis()->SetTitleOffset(1);
+    tmpHist2D->GetXaxis()->SetRangeUser(0, 0.8);
+    tmpHist2D->GetYaxis()->SetTitleOffset(1.1);
+    tmpHist2D->GetYaxis()->SetRangeUser(0, 0.8);
+    tmpHist2D->GetZaxis()->SetLabelSize(0.04);
+    tmpHist2D->GetZaxis()->SetTitleOffset(1.4);
+    tmpHist2D->Draw("colz");
+    ePIC_Plot(0.18, 0.88, 0.65, 0.8, InBeamE);
+    c_Result_2D_y->Print(Form("%s/PaperPlots/%s_y_comp_2D.png", OutDir.Data(), InBeamE.Data()));
+    TCanvas* c_Result_2D_yDA = new TCanvas("c_Result_2D_yDA", "y DA 2D", 100, 0, 2560, 1920);
+    tmpHist2D=((TH2D*)gDirectory->FindObject("h2_Result_DEMPyDA"));
+    tmpHist2D->GetXaxis()->SetTitleOffset(1);
+    tmpHist2D->GetXaxis()->SetRangeUser(0, 0.8);
+    tmpHist2D->GetYaxis()->SetTitleOffset(1.1);
+    tmpHist2D->GetYaxis()->SetRangeUser(0, 0.8);
+    tmpHist2D->GetZaxis()->SetLabelSize(0.04);
+    tmpHist2D->GetZaxis()->SetTitleOffset(1.4);
+    tmpHist2D->Draw("colz");
+    ePIC_Plot(0.18, 0.88, 0.65, 0.8, InBeamE);
+    c_Result_2D_yDA->Print(Form("%s/PaperPlots/%s_yDA_comp_2D.png", OutDir.Data(), InBeamE.Data()));
+    
     gDirectory->cd("../../");
   }
 }

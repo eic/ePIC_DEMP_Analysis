@@ -766,16 +766,24 @@ void DefHists(TString InBeamE, Bool_t EventDists, Bool_t Kinematics, Bool_t ZDC,
     TH1D* h1_WResult[31];
     TH1D* h1_WResult_v2[31];
     TH1D* h1_WResult_MC_v2[31];
+    TH1D* h1_yResult[31];
+    TH1D* h1_yResult_MC[31];
+
     TH1D* h1_tResult_ZDC[31];
     TH1D* h1_Q2Result_ZDC[31];
     TH1D* h1_WResult_ZDC[31];
     TH1D* h1_WResult_v2_ZDC[31];
     TH1D* h1_WResult_MC_v2_ZDC[31];
+    TH1D* h1_yResult_ZDC[31];
+    TH1D* h1_yResult_MC_ZDC[31];
+
     TH1D* h1_tResult_B0[31];
     TH1D* h1_Q2Result_B0[31];
     TH1D* h1_WResult_B0[31];
     TH1D* h1_WResult_v2_B0[31];
     TH1D* h1_WResult_MC_v2_B0[31];
+    TH1D* h1_yResult_B0[31];
+    TH1D* h1_yResult_MC_B0[31];
 
     TH1D* h1_tMC_Truth[31];
     TH1D* h1_tMC_Result[31];
@@ -789,6 +797,8 @@ void DefHists(TString InBeamE, Bool_t EventDists, Bool_t Kinematics, Bool_t ZDC,
     h1_WResult[0] = new TH1D("h1_WResult_0", "W, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35; W (GeV); Rate/(0.5 GeV) (Hz)", 80, -10, 30);
     h1_WResult_v2[0] = new TH1D("h1_WResult_v2_0", "W, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, -t_{eXBABE} < 0.18; W (GeV); Rate/(0.5 GeV) (Hz)", 80, -10, 30);
     h1_WResult_MC_v2[0] = new TH1D("h1_WResult_MC_v2_0", "W_{MC}, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, -t_{eXBABE} < 0.18; W_{MC} (GeV); Rate/(0.5 GeV) (Hz)", 80, -10, 30);
+    h1_yResult[0] = new TH1D("h1_yResult_0", "y_{DA}, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35; y_{DA}; Rate/0.0005 (Hz)", 400, 0, 0.2);
+    h1_yResult_MC[0] = new TH1D("h1_yResult_MC_0", "y_{MC}, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35; y_{MC}; Rate/0.0005 (Hz)", 400, 0, 0.2);
 
     h1_tMC_Truth[0] = new TH1D("h1_tMC_Truth_0","-t_{MC} Full Distribution 5 <Q^{2} < 35; -t_{MC} (GeV^{2}); Rate/(0.02 GeV^{2}) (Hz)", 80, 0, 1.6);
     h1_tMC_Result[0] = new TH1D("h1_tMC_Result_0", "-t_{MC}, DEMP Events with Cuts, 5 <Q^{2} < 35;  -t_{MC} (GeV^{2}); Rate/(0.02 GeV^{2}) (Hz)", 80, 0, 1.6);
@@ -801,8 +811,10 @@ void DefHists(TString InBeamE, Bool_t EventDists, Bool_t Kinematics, Bool_t ZDC,
       h1_tResult_ZDC[0] = new TH1D("h1_tResult_ZDC_0", "-t_{eXBABE}, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, (n in ZDC only) ; -t_{eXBABE} (GeV^{2}); Rate/(0.02 GeV^{2}) (Hz)", 80, 0, 1.6);
       h1_Q2Result_ZDC[0] = new TH1D("h1_Q2Result_ZDC_0", "Q^{2}_{DA}, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, (n in ZDC only); Q^{2}_{DA} (GeV^{2}); Rate/(0.5 GeV^{2}) (Hz)", 60, 5, 35);
       h1_WResult_ZDC[0] = new TH1D("h1_WResult_ZDC_0", "W, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, (n in ZDC only); W (GeV); Rate/(0.5 GeV) (Hz)", 80, -10, 30);
-      h1_WResult_v2_ZDC[0] = new TH1D("h1_WResult_v2_ZDC_0", "W, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, -t_{eXBABE} < 0.18, (n in ZDC only) < 0.18; W (GeV); Rate/(0.5 GeV) (Hz)", 80, -10, 30);
-      h1_WResult_MC_v2_ZDC[0] = new TH1D("h1_WResult_MC_v2_ZDC_0", "W_{MC}, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, -t_{eXBABE} < 0.18, (n in ZDC only) < 0.18; W_{MC} (GeV); Rate/(0.5 GeV) (Hz)", 80, -10, 30);
+      h1_WResult_v2_ZDC[0] = new TH1D("h1_WResult_v2_ZDC_0", "W, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, -t_{eXBABE} < 0.18, (n in ZDC only); W (GeV); Rate/(0.5 GeV) (Hz)", 80, -10, 30);
+      h1_WResult_MC_v2_ZDC[0] = new TH1D("h1_WResult_MC_v2_ZDC_0", "W_{MC}, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, -t_{eXBABE} < 0.18, (n in ZDC only); W_{MC} (GeV); Rate/(0.5 GeV) (Hz)", 80, -10, 30);
+      h1_yResult_ZDC[0] = new TH1D("h1_yResult_ZDC_0", "y_{DA}, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, (n in ZDC only); y_{DA}; Rate/0.0005 (Hz)", 400, 0, 0.2);
+      h1_yResult_MC_ZDC[0] = new TH1D("h1_yResult_MC_ZDC_0", "y_{MC}, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, (n in ZDC only); y_{MC}; Rate/0.0005 (Hz)", 400, 0, 0.2);
     }
     if (B0 == kTRUE){
       h1_tResult_B0[0] = new TH1D("h1_tResult_B0_0", "-t_{eXBABE}, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, (n in B0 only) ; -t_{eXBABE} (GeV^{2}); Rate/(0.02 GeV^{2}) (Hz)", 80, 0, 1.6);
@@ -810,12 +822,16 @@ void DefHists(TString InBeamE, Bool_t EventDists, Bool_t Kinematics, Bool_t ZDC,
       h1_WResult_B0[0] = new TH1D("h1_WResult_B0_0", "W, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, (n in B0 only); W (GeV); Rate/(0.5 GeV) (Hz)", 80, -10, 30);
       h1_WResult_v2_B0[0] = new TH1D("h1_WResult_v2_B0_0", "W, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, -t_{eXBABE} < 0.18, (n in B0 only) < 0.18; W (GeV); Rate/(0.5 GeV) (Hz)", 80, -10, 30);
       h1_WResult_MC_v2_B0[0] = new TH1D("h1_WResult_MC_v2_B0_0", "W_{MC}, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, -t_{eXBABE} < 0.18, (n in B0 only) < 0.18; W_{MC} (GeV); Rate/(0.5 GeV) (Hz)", 80, -10, 30);
+      h1_yResult_B0[0] = new TH1D("h1_yResult_B0_0", "y_{DA}, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, (n in B0 only); y_{DA}; Rate/0.0005 (Hz)", 400, 0, 0.2);
+      h1_yResult_MC_B0[0] = new TH1D("h1_yResult_MC_B0_0", "y_{MC}, DEMP Events with Cuts, 5 < Q^{2}_{DA} < 35, (n in B0 only); y_{MC}; Rate/0.0005 (Hz)", 400, 0, 0.2);
     }
 
     for(Int_t i = 0; i < 30; i++){
       h1_tResult[i+1] = new TH1D(Form("h1_tResult_%i", i+1), Form("-t_{eXBABE}, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f; -t_{eXBABE} (GeV^{2}); Rate/(0.02 GeV^{2}) (Hz)", Q2Vals[i], Q2Vals[i+1]), 80, 0, 1.6);
       h1_Q2Result[i+1] = new TH1D(Form("h1_Q2Result_%i", i+1), Form("Q^{2}_{DA}, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f; Q^{2}_{DA} (GeV^{2}); Rate/(0.5 GeV^{2}) (Hz)", Q2Vals[i], Q2Vals[i+1]), 60, 5, 35);
       h1_WResult[i+1] = new TH1D(Form("h1_WResult_%i", i+1), Form("W, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f; W (GeV); Rate/(0.5 GeV) (Hz)", Q2Vals[i], Q2Vals[i+1]), 80, -10, 30);
+      h1_yResult[i+1] = new TH1D(Form("h1_yResult_%i", i+1), Form("y_{DA}, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f; y_{DA}; Rate/0.0005 (Hz)", Q2Vals[i], Q2Vals[i+1]), 400, 0, 0.2);
+      h1_yResult_MC[i+1] = new TH1D(Form("h1_yResult_MC_%i", i+1), Form("y_{MC}, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f; y_{MC}; Rate/0.0005 (Hz)", Q2Vals[i], Q2Vals[i+1]), 400, 0, 0.2);
 
       h2_tRes_Result[0] = new TH2D(Form("h2_tRes_Result_%i", i+1), Form("(t_{eXBABE} - t_{MC}) as a fn of -t_{MC}, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f; -t_{MC} (GeV^{2}); (t_{eXBABE} - t_{MC}) (GeV^{2}); Rate (Hz)", Q2Vals[i], Q2Vals[i+1]), 80, 0, 1.6, 200, -0.5, 0.5);
 
@@ -823,11 +839,15 @@ void DefHists(TString InBeamE, Bool_t EventDists, Bool_t Kinematics, Bool_t ZDC,
 	h1_tResult_ZDC[i+1] = new TH1D(Form("h1_tResult_ZDC_%i", i+1), Form("-t_{eXBABE}, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f, (n in ZDC only); -t_{eXBABE} (GeV^{2}); Rate/(0.02 GeV^{2}) (Hz)", Q2Vals[i], Q2Vals[i+1]), 80, 0, 1.6);
 	h1_Q2Result_ZDC[i+1] = new TH1D(Form("h1_Q2Result_ZDC_%i", i+1), Form("Q^{2}_{DA}, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f, (n in ZDC only); Q^{2}_{DA} (GeV^{2}); Rate/(0.5 GeV^{2}) (Hz)", Q2Vals[i], Q2Vals[i+1]), 60, 5, 35);
 	h1_WResult_ZDC[i+1] = new TH1D(Form("h1_WResult_ZDC_%i", i+1), Form("W, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f, (n in ZDC only); W (GeV); Rate/(0.5 GeV) (Hz)", Q2Vals[i], Q2Vals[i+1]), 80, -10, 30);
+	h1_yResult_ZDC[i+1] = new TH1D(Form("h1_yResult_ZDC_%i", i+1), Form("y_{DA}, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f, (n in ZDC only); y_{DA}; Rate/0.0005 (Hz)",  Q2Vals[i], Q2Vals[i+1]), 400, 0, 0.2);
+	h1_yResult_MC_ZDC[i+1] = new TH1D(Form("h1_yResult_MC_ZDC_%i", i+1), Form("y_{MC}, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f, (n in ZDC only); y_{MC}; Rate/0.0005 (Hz)", Q2Vals[i], Q2Vals[i+1]), 400, 0, 0.2);
       }
       if(B0 == kTRUE){
 	h1_tResult_B0[i+1] = new TH1D(Form("h1_tResult_B0_%i", i+1), Form("-t_{eXBABE}, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f, (n in B0 only); -t_{eXBABE} (GeV^{2}); Rate/(0.02 GeV^{2}) (Hz)", Q2Vals[i], Q2Vals[i+1]), 80, 0, 1.6);
 	h1_Q2Result_B0[i+1] = new TH1D(Form("h1_Q2Result_B0_%i", i+1), Form("Q^{2}_{DA}, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f, (n in B0 only); Q^{2}_{DA} (GeV^{2}); Rate/(0.5 GeV^{2}) (Hz)", Q2Vals[i], Q2Vals[i+1]), 60, 5, 35);
 	h1_WResult_B0[i+1] = new TH1D(Form("h1_WResult_B0_%i", i+1), Form("W, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f, (n in B0 only); W (GeV); Rate/(0.5 GeV) (Hz)", Q2Vals[i], Q2Vals[i+1]), 80, -10, 30);
+	h1_yResult_B0[i+1] = new TH1D(Form("h1_yResult_B0_%i", i+1), Form("y_{DA}, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f, (n in B0 only); y_{DA}; Rate/0.0005 (Hz)", Q2Vals[i], Q2Vals[i+1]), 400, 0, 0.2);
+	h1_yResult_MC_B0[i+1] = new TH1D(Form("h1_yResult_MC_B0_%i", i+1), Form("y_{MC}, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f, (n in B0 only); y_{MC}; Rate/0.0005 (Hz)", Q2Vals[i], Q2Vals[i+1]), 400, 0, 0.2);
       }
       if(i < 5){
 	h1_WResult_v2[i+1] = new TH1D(Form("h1_WResult_v2_%i", i+1), Form("W, DEMP Events with Cuts, %2.1f < Q^{2}_{DA} < %2.1f, -t_{eXBABE} < 0.12; W (GeV); Rate/(0.5 GeV) (Hz)", Q2Vals[i], Q2Vals[i+1]), 80, -10, 30);
@@ -871,8 +891,8 @@ void DefHists(TString InBeamE, Bool_t EventDists, Bool_t Kinematics, Bool_t ZDC,
     TH1D* h1_Result_tMC_Full = new TH1D("h1_Result_tMC_Full", "-t_{MC}, Full Input Dist; -t_{MC} (GeV^{2}); Rate/(0.02 GeV^{2}) (Hz)", 25, 0, 0.5);
     TH1D* h1_Result_teXBABE_Full = new TH1D("h1_Result_teXBABE_Full", "-t_{eXBABE} Distribution after all cuts; -t_{eXBABE} (GeV^{2}); Rate/(0.02 GeV^{2}) (Hz)", 25, 0, 0.5);
     // Set of kinematics plots
-    TH1D* h1_Result_DEMPQ2_MC = new TH1D("h1_Result_DEMPQ2_MC", "Q^{2} DEMP, MC Truth;Q^{2}_{MC} (GeV/c^{2});Rate/(0.25 GeV/c^{2}) (Hz)", 200, 0, 50);
-    TH1D* h1_Result_DEMPQ2_Rec = new TH1D("h1_Result_DEMPQ2_Rec", "Q^{2} DEMP, Rec (DA);Q^{2}_{RecDA} (GeV/c^{2});Rate/(0.25 GeV/c^{2}) (Hz)", 200, 0, 50);
+    TH1D* h1_Result_DEMPQ2_MC = new TH1D("h1_Result_DEMPQ2_MC", "Q^{2} DEMP, MC Truth;Q^{2}_{MC} (GeV/c^{2});Rate/(0.25 ((GeV/c)^{2})) (Hz)", 200, 0, 50);
+    TH1D* h1_Result_DEMPQ2_Rec = new TH1D("h1_Result_DEMPQ2_Rec", "Q^{2} DEMP, Rec (DA);Q^{2}_{RecDA} (GeV/c^{2});Rate/(0.25 ((GeV/c)^{2})) (Hz)", 200, 0, 50);
     TH1D* h1_Result_DEMPx_MC = new TH1D("h1_Result_DEMPx_MC", "x DEMP, MC Truth;x_{MC};Rate/(0.005) (Hz)", 200, 0, 1);
     TH1D* h1_Result_DEMPx_Rec = new TH1D("h1_Result_DEMPx_Rec", "x DEMP, Rec (DA);x_{RecDA};Rate/(0.005) (Hz)", 200, 0, 1);
     TH1D* h1_Result_DEMPy_MC = new TH1D("h1_Result_DEMPy_MC", "y DEMP, MC Truth;y_{MC};Rate/(0.005) (Hz)", 40, 0, 0.2);
@@ -880,6 +900,10 @@ void DefHists(TString InBeamE, Bool_t EventDists, Bool_t Kinematics, Bool_t ZDC,
     TH1D* h1_Result_DEMP_dQ2 = new TH1D("h1_Result_DEMP_dQ2", "DEMP dQ2; (Q^{2}_{RecDA} - Q^{2}_{MC})/Q^{2}_{MC}; Rate (Hz)", 200, -2, 2);
     TH1D* h1_Result_DEMP_dx = new TH1D("h1_Result_DEMP_dx", "DEMP dx; (x_{RecDA} - x_{MC})/x_{MC}; Rate (Hz)", 200, -2, 2);
     TH1D* h1_Result_DEMP_dy = new TH1D("h1_Result_DEMP_dy", "DEMP dy; (y_{RecDA} - y_{MC})/y_{MC}; Rate (Hz)", 200, -2, 2);
+    TH1D* h1_Result_DEMP_yDA_PreCut = new TH1D("h1_Result_DEMP_yDA_PreCut", "y_{DA}, DEMP Events Q^{2}_{DA} Cut Only; y_{DA}; Rate/0.0005", 400, 0, 0.2);
+    TH1D* h1_Result_DEMP_yDA = new TH1D("h1_Result_DEMP_yDA", "y_{DA}, DEMP Events All Cuts; y_{DA}; Rate/0.0005", 400, 0, 0.2);
+    TH2D* h2_Result_DEMP_yDA_Q2DA_PreCut = new TH2D("h2_Result_DEMP_yDA_Q2DA_PreCut", "y_{DA} vs Q^{2}_{DA}, DEMP Events Q^{2}_{DA} Cut Only; y_{DA}; Q^{2}_{RecDA} ((GeV/c)^{2}); Rate/bin (Hz)", 400, 0, 0.2, 200, 0, 50);
+    TH2D* h2_Result_DEMP_yDA_Q2DA = new TH2D("h2_Result_DEMP_yDA_Q2DA", "y_{DA} vs Q^{2}_{DA}, DEMP Events All Cuts; y_{DA}; Q^{2}_{RecDA} ((GeV/c)^{2}); Rate/bin (Hz)", 400, 0, 0.2, 200, 0, 50);
     // Particle distribution plots
     TH1D* h1_Result_DEMP_eScTheta_MC = new TH1D("h1_Result_DEMP_eScTheta_MC", "DEMP #theta_{e'MC};#theta_{e'MC} (Deg); Rate/(0.25^{#circ}) (Hz) ", NBins_Theta, 130, 180);
     TH1D* h1_Result_DEMP_eScTheta_Rec = new TH1D("h1_Result_DEMP_eScTheta_Rec", "DEMP #theta_{e'Rec};#theta_{e'Rec} (Deg); Rate/(0.25^{#circ}) (Hz) ", NBins_Theta, 130, 180);
@@ -903,7 +927,8 @@ void DefHists(TString InBeamE, Bool_t EventDists, Bool_t Kinematics, Bool_t ZDC,
     // 2D plots
     TH2D* h2_Result_DEMPQ2 = new TH2D("h2_Result_DEMPQ2", "DEMP Q^{2} Response; Q^{2}_{MC} ((GeV/c)^{2}); Q^{2}_{DA} ((GeV/c)^{2}); Rate (Hz)", 200, 0, 50, 200, 0, 50);
     TH2D* h2_Result_DEMPx = new TH2D("h2_Result_DEMPx", "DEMP x Response; x_{MC}; x_{DA}; Rate (Hz)", 200, 0, 1, 200, 0, 1);
-    TH2D* h2_Result_DEMPy = new TH2D("h2_Result_DEMPy", "DEMP y Response; y_{MC}; y_{DA}; Rate (Hz)", 200, 0, 0.11, 200, 0, 0.11);
+    TH2D* h2_Result_DEMPy = new TH2D("h2_Result_DEMPy", "DEMP y_{Elec} Response; y_{MC}; y_{Elec}; Rate (Hz)", 100, 0, 0.05, 400, 0, 0.2);
+    TH2D* h2_Result_DEMPyDA = new TH2D("h2_Result_DEMPyDA", "DEMP y_{DA} Response; y_{MC}; y_{DA}; Rate (Hz)", 100, 0, 0.05, 400, 0, 0.2);
     TH2D* h2_Result_DEMPt = new TH2D("h2_Result_DEMPt", "DEMP t Response; t_{MC} (GeV^{2}); t_{eXBABE}(GeV^{2}); Rate (Hz)", 150, 0, 1.5, 150, 0, 1.5);
     TH2D* h2_Result_DEMPt_Q2_1 = new TH2D("h2_Result_DEMPt_Q2_1", "DEMP t Response, 3 < Q^{2} < 10; t_{MC} (GeV^{2}); t_{eXBABE}(GeV^{2}); Rate (Hz)", 150, 0, 1.5, 150, 0, 1.5);
     TH2D* h2_Result_DEMPt_Q2_2 = new TH2D("h2_Result_DEMPt_Q2_2", "DEMP t Response,  10 < Q^{2} < 20; t_{MC} (GeV^{2}); t_{eXBABE}(GeV^{2}); Rate (Hz)", 150, 0, 1.5, 150, 0, 1.5);

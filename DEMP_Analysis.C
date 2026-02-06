@@ -600,15 +600,21 @@ void FillDEMP_Results(PxPyPzEVector eSc_MC, PxPyPzEVector Pi_MC, PxPyPzEVector n
   FillHist1D("h1_WResult_0", W_Rec, wgt);
   FillHist2D("h2_tRes_Result_0",t_MC_NoAB, t_eXBABE-t_MC_NoAB, wgt);
   FillHist2D("h2_Q2Res_Result",Q2_MC_NoAB, Q2_DA-Q2_MC_NoAB, wgt);
+  FillHist1D("h1_yResult_0", y_DA, wgt);
+  FillHist1D("h1_yResult_MC_0", y_MC, wgt);
   if ( nZDC == kTRUE && ZDC == kTRUE){
     FillHist1D("h1_tResult_ZDC_0", t_eXBABE, wgt);
     FillHist1D("h1_Q2Result_ZDC_0", Q2_DA, wgt);
     FillHist1D("h1_WResult_ZDC_0", W_Rec, wgt);
+    FillHist1D("h1_yResult_ZDC_0", y_DA, wgt);
+    FillHist1D("h1_yResult_ZDC_MC_0", y_MC, wgt);
   }
   if ( nB0 == kTRUE && B0 == kTRUE){
     FillHist1D("h1_tResult_B0_0", t_eXBABE, wgt);
     FillHist1D("h1_Q2Result_B0_0", Q2_DA, wgt);
     FillHist1D("h1_WResult_B0_0", W_Rec, wgt);
+    FillHist1D("h1_yResult_B0_0", y_DA, wgt);
+    FillHist1D("h1_yResult_B0_MC_0", y_MC, wgt);
   }
 
   for(Int_t i = 0; i < 30; i++){
@@ -617,16 +623,22 @@ void FillDEMP_Results(PxPyPzEVector eSc_MC, PxPyPzEVector Pi_MC, PxPyPzEVector n
       FillHist1D(Form("h1_tResult_%i", i+1), t_eXBABE, wgt);
       FillHist1D(Form("h1_Q2Result_%i", i+1), Q2_DA, wgt);
       FillHist1D(Form("h1_WResult_%i", i+1), W_Rec, wgt);
+      FillHist1D(Form("h1_yResult_%i", i+1), y_DA, wgt);
+      FillHist1D(Form("h1_yResult_MC_%i", i+1), y_MC, wgt);
       FillHist2D(Form("h2_tRes_Result_%i", i+1),  t_MC_NoAB, t_eXBABE-t_MC_NoAB, wgt);
       if ( nZDC == kTRUE && ZDC == kTRUE){
 	FillHist1D(Form("h1_tResult_ZDC_%i", i+1), t_eXBABE, wgt);
 	FillHist1D(Form("h1_Q2Result_ZDC_%i", i+1), Q2_DA, wgt);
 	FillHist1D(Form("h1_WResult_ZDC_%i", i+1), W_Rec, wgt);
+	FillHist1D(Form("h1_yResult_ZDC_%i", i+1), y_DA, wgt);
+	FillHist1D(Form("h1_yResult_ZDC_MC_%i", i+1), y_MC, wgt);
       }
       if ( nB0 == kTRUE && B0 == kTRUE){
 	FillHist1D(Form("h1_tResult_B0_%i", i+1), t_eXBABE, wgt);
 	FillHist1D(Form("h1_Q2Result_B0_%i", i+1), Q2_DA, wgt);
 	FillHist1D(Form("h1_WResult_B0_%i", i+1), W_Rec, wgt);
+	FillHist1D(Form("h1_yResult_B0_%i", i+1), y_DA, wgt);
+	FillHist1D(Form("h1_yResult_B0_MC_%i", i+1), y_MC, wgt);
       }
       if (i < 5 && t_eXBABE < 0.12){
 	FillHist1D(Form("h1_WResult_v2_%i", i+1), W_Rec, wgt);
@@ -684,7 +696,8 @@ void FillDEMP_Results(PxPyPzEVector eSc_MC, PxPyPzEVector Pi_MC, PxPyPzEVector n
   // Fill 2D plots
   FillHist2D("h2_Result_DEMPQ2", Q2_MC_NoAB, Q2_DA, wgt);
   FillHist2D("h2_Result_DEMPx", x_MC_NoAB, x_DA, wgt);
-  FillHist2D("h2_Result_DEMPy", y_MC_NoAB, y_DA, wgt);
+  FillHist2D("h2_Result_DEMPy", y_MC_NoAB, y_Rec, wgt);
+  FillHist2D("h2_Result_DEMPyDA", y_MC_NoAB, y_DA, wgt);
   FillHist2D("h2_Result_DEMPt", t_MC_NoAB, t_eXBABE, wgt);
   if(Q2_MC_NoAB >= 5 && Q2_MC_NoAB < 10){
     FillHist2D("h2_Result_DEMPt_Q2_1", t_MC_NoAB, t_eXBABE, wgt);
@@ -972,7 +985,7 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
   // If simulation campaign files used, find campaign files and use these instead
   else if(CampaignFiles == kTRUE){
     if (part == "Pi+") part = "pi+";
-    TString CampaignDirBase = Form("/volatile/eic/EPIC/RECO/%s.%s.2/epic_craterlake/EXCLUSIVE/DEMP/DEMPgen-1.2.4", (TString(((TObjString *)(Date.Tokenize("_"))->At(2))->String()).Remove(0,2)).Data(), (TString(((TObjString *)(Date.Tokenize("_"))->At(1))->String())).Data());
+    TString CampaignDirBase = Form("/volatile/eic/EPIC/RECO/%s.%s.0/epic_craterlake/EXCLUSIVE/DEMP/DEMPgen-1.2.4", (TString(((TObjString *)(Date.Tokenize("_"))->At(2))->String()).Remove(0,2)).Data(), (TString(((TObjString *)(Date.Tokenize("_"))->At(1))->String())).Data());
     TString CampaignDirs[3] = {Form("%s/%ix%i/q2_3_10/%s/", CampaignDirBase.Data(), ((TObjString *)((BeamE.Tokenize("on"))->At(0)))->String().Atoi(), ((TObjString *)((BeamE.Tokenize("on"))->At(1)))->String().Atoi(), part.Data()), Form("%s/%ix%i/q2_10_20/%s/", CampaignDirBase.Data(), ((TObjString *)((BeamE.Tokenize("on"))->At(0)))->String().Atoi(), ((TObjString *)((BeamE.Tokenize("on"))->At(1)))->String().Atoi(), part.Data()), Form("%s/%ix%i/q2_20_35/%s/", CampaignDirBase.Data(), ((TObjString *)((BeamE.Tokenize("on"))->At(0)))->String().Atoi(), ((TObjString *)((BeamE.Tokenize("on"))->At(1)))->String().Atoi(), part.Data())};
     for(Int_t i = 0; i < 3; i++){
       TSystemDirectory dir(CampaignDirs[i], CampaignDirs[i]);
@@ -1048,10 +1061,14 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
   TTreeReaderArray<float> PosZ_B0(tree_reader, "B0ECalClusters.position.z");
   TTreeReaderArray<float> E_B0(tree_reader, "B0ECalClusters.energy");
   // Get Associations Between MCParticles and Reconstructed(Charged)Particles
-  TTreeReaderArray<unsigned int> Rec_Assoc(tree_reader, "ReconstructedParticleAssociations.recID");
-  TTreeReaderArray<unsigned int> Sim_Assoc(tree_reader, "ReconstructedParticleAssociations.simID");
-  TTreeReaderArray<unsigned int> ChargedRec_Assoc(tree_reader, "ReconstructedChargedParticleAssociations.recID");
-  TTreeReaderArray<unsigned int> ChargedSim_Assoc(tree_reader, "ReconstructedChargedParticleAssociations.simID");
+  //TTreeReaderArray<unsigned int> Rec_Assoc(tree_reader, "ReconstructedParticleAssociations.recID");
+  //TTreeReaderArray<unsigned int> Sim_Assoc(tree_reader, "ReconstructedParticleAssociations.simID");
+  //TTreeReaderArray<unsigned int> ChargedRec_Assoc(tree_reader, "ReconstructedChargedParticleAssociations.recID");
+  //TTreeReaderArray<unsigned int> ChargedSim_Assoc(tree_reader, "ReconstructedChargedParticleAssociations.simID");
+  TTreeReaderArray<int> Rec_Assoc(tree_reader, "_ReconstructedParticleAssociations_rec.index");
+  TTreeReaderArray<int> Sim_Assoc(tree_reader, "_ReconstructedParticleAssociations_sim.index");
+  TTreeReaderArray<int> ChargedRec_Assoc(tree_reader, "_ReconstructedChargedParticleAssociations_rec.index");
+  TTreeReaderArray<int> ChargedSim_Assoc(tree_reader, "_ReconstructedChargedParticleAssociations_sim.index");
 
   TString OutDir;
   if(CampaignFiles == kFALSE){
@@ -1425,6 +1442,8 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
 	if(ResultsPlots == kTRUE){
 	  gDirectory->cd("ResultsDists/Exclusive_Paper_Plots");
 	  FillHist1D("h1_Result_DeltaTheta_PreCut", nRotTheta_Diff, weight[0]);
+	  FillHist1D("h1_Result_DEMP_yDA_PreCut", y_DA, weight[0]);
+	  FillHist2D("h2_Result_DEMP_yDA_Q2DA_PreCut", y_DA, Q2_DA, weight[0]);
 	  gDirectory->cd("../../");
 	}
 
@@ -1432,16 +1451,15 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
 	  FillDEMPAccept_tKin_NoCuts(ZDCPlots, nZDCHit, B0Plots, nB0Hit, weight[0]);
 	}
 
-	if (nZDCHit == kTRUE && t_eXBABE > 0 && t_eXBABE < 1.4 && W_Rec > W_Tol  && W_Rec < W_High && SigmaEPz > SigmaEPzTol_Low && SigmaEPz < SigmaEPzTol_High && MMiss < 0.75 && MMiss2 > -1){
+	if (nZDCHit == kTRUE && t_eXBABE > 0 && t_eXBABE < 1.4 && nRotTheta_Diff > ZDCDeltaTheta_Min && nRotTheta_Diff < ZDCDeltaTheta_Max && nRotPhi_Diff > ZDCDeltaPhi_Min && nRotPhi_Diff < ZDCDeltaPhi_Max && W_Rec > W_Tol  && W_Rec < W_High && SigmaEPz > SigmaEPzTol_Low && SigmaEPz < SigmaEPzTol_High && MMiss < 0.75 && MMiss2 > -1 && y_DA > 0.01){
 	  gDirectory->cd("ResultsDists/Exclusive_Paper_Plots");
 	  FillHist1D("h1_Result_DeltaTheta", nRotTheta_Diff, weight[0]);
+	  FillHist1D("h1_Result_DEMP_yDA", y_DA, weight[0]);
+	  FillHist2D("h2_Result_DEMP_yDA_Q2DA", y_DA, Q2_DA, weight[0]);
 	  gDirectory->cd("../../");
-	}
-
-	if (nZDCHit == kTRUE && t_eXBABE > 0 && t_eXBABE < 1.4 && nRotTheta_Diff > ZDCDeltaTheta_Min && nRotTheta_Diff < ZDCDeltaTheta_Max && nRotPhi_Diff > ZDCDeltaPhi_Min && nRotPhi_Diff < ZDCDeltaPhi_Max && W_Rec > W_Tol  && W_Rec < W_High && SigmaEPz > SigmaEPzTol_Low && SigmaEPz < SigmaEPzTol_High && MMiss < 0.75 && MMiss2 > -1){
 	  DEMP_PassCuts = kTRUE;
 	}
-	else if (nB0Hit == kTRUE &&  t_eXBABE > 0 && t_eXBABE < 1.4 && nRotTheta_Diff > B0DeltaTheta_Min && nRotTheta_Diff < B0DeltaTheta_Max && nRotPhi_Diff > B0DeltaPhi_Min && nRotPhi_Diff < B0DeltaPhi_Max && W_Rec > W_Tol  && W_Rec < W_High && SigmaEPz > SigmaEPzTol_Low && SigmaEPz < SigmaEPzTol_High && MMiss < 0.75 && MMiss2 > -1){
+	else if (nB0Hit == kTRUE &&  t_eXBABE > 0 && t_eXBABE < 1.4 && nRotTheta_Diff > B0DeltaTheta_Min && nRotTheta_Diff < B0DeltaTheta_Max && nRotPhi_Diff > B0DeltaPhi_Min && nRotPhi_Diff < B0DeltaPhi_Max && W_Rec > W_Tol  && W_Rec < W_High && SigmaEPz > SigmaEPzTol_Low && SigmaEPz < SigmaEPzTol_High && MMiss < 0.75 && MMiss2 > -1  && y_DA > 0.01){
 	  DEMP_PassCuts = kTRUE;
 	}
 
