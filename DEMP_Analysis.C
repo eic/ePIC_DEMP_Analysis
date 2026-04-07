@@ -933,10 +933,22 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
   gROOT->SetBatch(kTRUE);
   gROOT->ProcessLine("SetePICStyle()");
   gStyle->SetOptStat(0);
-
+  TString FileList;
+  
   if(SimCam == "True" || SimCam == "true" || SimCam == "kTRUE" || SimCam == "TRUE" || SimCam == "1" || SimCam == "y" || SimCam == "Yes" || SimCam == "Y" || SimCam == "YES"){ // Interpret range of possible options as True
     CampaignFiles = kTRUE;
     cout << "Campaign file flag set to true, will use simulation campaign files." << endl;
+    cout << "Please enter a file list to process:" << endl;
+    cin >> FileList;
+    cout << "Attempting to process " << FileList << endl;
+    if(gSystem->AccessPathName(FileList) == kTRUE){ // Check if provided file list is openable, if it isn't, exit
+      cout << "File list - " << FileList << " not found." << endl;
+      cout << "Check pathing and re-run" << endl;
+      return;
+    }
+    else if(gSystem->AccessPathName(FileList) == kFALSE){
+      cout << "File list - " << FileList << " found, processing." << endl;
+    }
   }
   else if(SimCam == "False" || SimCam == "false" || SimCam == "kFALSE" || SimCam == "FALSE" || SimCam == "0" || SimCam == "n" || SimCam == "No" || SimCam == "N" || SimCam == "NO"){
     CampaignFiles = kFALSE;
@@ -982,38 +994,23 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
     }
   }
 
-  // If simulation campaign files used, find campaign files and use these instead
+  // If simulation campaign files used, read from the file list provided earlier and process these instead
   else if(CampaignFiles == kTRUE){
-    if (part == "Pi+") part = "pi+";
-    TString CampaignDirBase;
-    if(strcmp(((TString(((TObjString *)(Date.Tokenize("_"))->At(1))->String())).Data()), "10")  == 0){
-      CampaignDirBase = Form("/volatile/eic/EPIC/RECO/%s.%s.2/epic_craterlake/EXCLUSIVE/DEMP/DEMPgen-1.2.4", (TString(((TObjString *)(Date.Tokenize("_"))->At(2))->String()).Remove(0,2)).Data(), (TString(((TObjString *)(Date.Tokenize("_"))->At(1))->String())).Data());
-    }
-    else{
-      CampaignDirBase = Form("/volatile/eic/EPIC/RECO/%s.%s.1/epic_craterlake/EXCLUSIVE/DEMP/DEMPgen-1.2.4", (TString(((TObjString *)(Date.Tokenize("_"))->At(2))->String()).Remove(0,2)).Data(), (TString(((TObjString *)(Date.Tokenize("_"))->At(1))->String())).Data());
-    }
-    TString CampaignDirs[3] = {Form("%s/%ix%i/q2_3_10/%s/", CampaignDirBase.Data(), ((TObjString *)((BeamE.Tokenize("on"))->At(0)))->String().Atoi(), ((TObjString *)((BeamE.Tokenize("on"))->At(1)))->String().Atoi(), part.Data()), Form("%s/%ix%i/q2_10_20/%s/", CampaignDirBase.Data(), ((TObjString *)((BeamE.Tokenize("on"))->At(0)))->String().Atoi(), ((TObjString *)((BeamE.Tokenize("on"))->At(1)))->String().Atoi(), part.Data()), Form("%s/%ix%i/q2_20_35/%s/", CampaignDirBase.Data(), ((TObjString *)((BeamE.Tokenize("on"))->At(0)))->String().Atoi(), ((TObjString *)((BeamE.Tokenize("on"))->At(1)))->String().Atoi(), part.Data())};
-    for(Int_t i = 0; i < 3; i++){
-      TSystemDirectory dir(CampaignDirs[i], CampaignDirs[i]);
-      TList *files = dir.GetListOfFiles();
-      if (files) {
-	TSystemFile *file;
-	TString fname, fpath;
-	TIter next(files);
-
-	while ((file=(TSystemFile*)next())) {
-	  fname = file->GetName();
-	  {
-	    if (!file->IsDirectory() && fname.EndsWith(".root")){
-	      fpath = Form("%s%s", CampaignDirs[i].Data(), fname.Data());
-	      if(CheckFile(fpath) == kFALSE) cout << "!!!!! File either missing or broken !!!!!" << endl << fpath << endl << "!!!!! File either missing or broken !!!!!" << endl;
-	      else AnalysisChain->Add(fpath);
-	    }
-	  }
-	} // End of while loop over files
-	cout << "All files in directory - " << CampaignDirs[i] << " - added to chain" << endl;
+    ifstream fstream (FileList);
+    string line;
+    int FileCount = 0;
+    while(getline(fstream, line)){
+      if ( FileCount != 0 && FileCount % 100 == 0 ) {
+	cout << "Added " << FileCount << " files to chain" << endl;
       }
-    } // End of for loop over directories
+      //if (FileCount > 5) continue; // Stop loop after 5 files, comment out to read full file
+      TString tmpFile{line};
+      auto RootFile = TFile::Open(tmpFile);
+      if(CheckFile(tmpFile) == kFALSE) cout << "!!!!! File either missing or broken !!!!!" << endl << tmpFile << endl << "!!!!! File either missing or broken !!!!!" << endl;
+      else AnalysisChain->Add(tmpFile);
+      FileCount++;
+    }
+    cout << "All files in file list - " << FileList << " - added to chain" << endl;
   }
 
   // Note, from April 2025 onwards, MCParticles and EventHeader are no longer floats, they are doubles, change if needed
