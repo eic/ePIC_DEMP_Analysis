@@ -67,7 +67,7 @@ TStyle* ePICStyle()
 
   // use bold lines and markers
   ePICStyle->SetMarkerStyle(20);
-  ePICStyle->SetMarkerSize(1.2);
+  ePICStyle->SetMarkerSize(2.4);
   ePICStyle->SetHistLineWidth(2.);
   ePICStyle->SetLineStyleString(2,"[12 12]"); // postscript dashes
 

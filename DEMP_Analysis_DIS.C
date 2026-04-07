@@ -519,6 +519,8 @@ void FillDEMPAccept_tKin_NoCuts(Bool_t ZDC, Bool_t nZDC, Bool_t B0, Bool_t nB0){
   FillHist2D("h2_WQ2_Reco_NoCuts", W_Rec, Q2_DA);
   FillHist2D("h2_DeltaThetaPhi_Reco_NoCuts", nTheta_Diff, nPhi_Diff);
   FillHist2D("h2_DeltaRotThetaRotPhi_Reco_NoCuts", nRotTheta_Diff, nRotPhi_Diff);
+  FillHist2D("h2_DeltaThetaPhi_Reco_NoCuts_v2", nTheta_Diff, nPhi_Diff);
+  FillHist2D("h2_DeltaRotThetaRotPhi_Reco_NoCuts_v2", nRotTheta_Diff, nRotPhi_Diff);
   FillHist2D("h2_MissMass_Q2DA_NoCuts", MMiss, Q2_DA);
   FillHist2D("h2_MissMass_teXBABE_NoCuts", MMiss, t_eXBABE);
   FillHist2D("h2_MissMass2_Q2DA_NoCuts", MMiss2, Q2_DA);
@@ -978,6 +980,10 @@ void DEMP_Analysis_DIS(TString BeamE = ""){
   TTreeReaderArray<unsigned int> Sim_Assoc(tree_reader, "ReconstructedParticleAssociations.simID");
   TTreeReaderArray<unsigned int> ChargedRec_Assoc(tree_reader, "ReconstructedChargedParticleAssociations.recID");
   TTreeReaderArray<unsigned int> ChargedSim_Assoc(tree_reader, "ReconstructedChargedParticleAssociations.simID");
+  // TTreeReaderArray<int> Rec_Assoc(tree_reader, "_ReconstructedParticleAssociations_rec.index");
+  // TTreeReaderArray<int> Sim_Assoc(tree_reader, "_ReconstructedParticleAssociations_sim.index");
+  // TTreeReaderArray<int> ChargedRec_Assoc(tree_reader, "_ReconstructedChargedParticleAssociations_rec.index");
+  // TTreeReaderArray<int> ChargedSim_Assoc(tree_reader, "_ReconstructedChargedParticleAssociations_sim.index");
 
   TString OutDir = Form("DIS_%s_Results", BeamE.Data());
   if(gSystem->AccessPathName(OutDir) == kTRUE){

@@ -91,6 +91,8 @@ void DefHists(TString InBeamE, Bool_t EventDists, Bool_t Kinematics, Bool_t ZDC,
     TH2D* h2_BECal_Ep_Ratio_P = new TH2D("h2_BECal_Ep_Ratio_P", "BE Cal  E/p vs P; E/p; P (GeV/c); Rate/bin (Hz)", 200, 0, 2, 200, 0, 20);
     TH2D* h2_BECal_Ep_Ratio_Theta_NoCuts = new TH2D("h2_BECal_Ep_Ratio_Theta, No Cuts", "BE Cal E/p vs #theta; E/p; #theta (Deg); Rate/bin (Hz)", 200, 0, 2, 200, 80, 180);
     TH2D* h2_BECal_Ep_Ratio_Theta = new TH2D("h2_BECal_Ep_Ratio_Theta", "BE Cal E/p vs #theta; E/p; #theta (Deg); Rate/bin (Hz)", 200, 0, 2, 200, 80, 180);
+    TH1D* h1_ZDC_nPhi = new TH1D("h1_ZDC_nPhi", "ZDC n #phi; #phi (Deg); Rate/1^{#circ} (Hz)", 362, -181, 181);
+    TH1D* h1_ZDC_nPhiRot = new TH1D("h1_ZDC_nPhiRot", "ZDC n #phi^{*}; #phi^{*} (Deg); Rate/1^{#circ} (Hz)", 362, -181, 181);
     gDirectory->cd("../../");
   }
 

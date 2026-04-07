@@ -171,6 +171,10 @@ void DefHists(TString InBeamE, Bool_t EventDists, Bool_t Kinematics, Bool_t ZDC,
     TH2D* h2_WQ2_Reco_NoCuts = new TH2D("h2_WQ2_Reco_NoCuts", "W vs Q^{2}_{DA} Reconstructed (No Cuts); W (GeV); Q^{2}_{DA} (GeV^{2}); Counts/bin", 150, -50, 100, 40, 0, 40);
     TH2D* h2_DeltaThetaPhi_Reco_NoCuts = new TH2D("h2_DeltaThetaPhi_Reco_NoCuts", "#Delta#theta  (#theta_{pMiss} - #theta_{ZDC/B0}) vs #Delta#phi (#phi_{pMiss} - #phi_{ZDC/B0}) Reconstructed (Q^{2} Cuts only); #Delta#theta (Deg); #Delta#phi (Deg); Counts/bin", 100, -1, 1, 200, -100, 100);
     TH2D* h2_DeltaRotThetaRotPhi_Reco_NoCuts = new TH2D("h2_DeltaRotThetaRotPhi_Reco_NoCuts", "#Delta#theta^{*}  (#theta^{*}_{pMiss} - #theta^{*}_{ZDC/B0}) vs #Delta#phi^{*} (#phi^{*}_{pMiss} - #phi^{*}_{ZDC/B0}) Reconstructed (Q^{2} Cuts only); #Delta#theta^{*} (Deg); #Delta#phi^{*} (Deg); Counts/bin", 100, -1, 1, 200, -100, 100);
+
+    TH2D* h2_DeltaThetaPhi_Reco_NoCuts_v2 = new TH2D("h2_DeltaThetaPhi_Reco_NoCuts_v2", "#Delta#theta  (#theta_{pMiss} - #theta_{ZDC/B0}) vs #Delta#phi (#phi_{pMiss} - #phi_{ZDC/B0}) Reconstructed (Q^{2} Cuts only); #Delta#theta (Deg); #Delta#phi (Deg); Counts/bin", 500, -5, 5,  360, -180, 180);
+    TH2D* h2_DeltaRotThetaRotPhi_Reco_NoCuts_v2 = new TH2D("h2_DeltaRotThetaRotPhi_Reco_NoCuts_v2", "#Delta#theta^{*}  (#theta^{*}_{pMiss} - #theta^{*}_{ZDC/B0}) vs #Delta#phi^{*} (#phi^{*}_{pMiss} - #phi^{*}_{ZDC/B0}) Reconstructed (Q^{2} Cuts only); #Delta#theta^{*} (Deg); #Delta#phi^{*} (Deg); Counts/bin", 500, -5, 5, 360, -180, 180);
+    
     TH2D* h2_MissMass_Q2DA_NoCuts = new TH2D("h2_MissMass_Q2DA_NoCuts", "Missing Mass vs Q^{2}_{DA}, No Cuts; Missing Mass (GeV/c^{2}); Q^{2}_{DA} (GeV^{2}); Counts/bin", 100, 0, 5, 160, 0, 40);
     TH2D* h2_MissMass_teXBABE_NoCuts = new TH2D("h2_MissMass_teXBABE_NoCuts", "Missing Mass vs Q^{2}_{DA}, No Cuts; Missing Mass (GeV/c^{2}); -t_{eXBABE} (GeV^{2}); Counts/bin", 100, 0, 5, 200, -0.5, 1.5);
     TH2D* h2_MissMass2_Q2DA_NoCuts = new TH2D("h2_MissMass2_Q2DA_NoCuts", "(Missing Mass)^{2} vs Q^{2}_{DA}, No Cuts; (Missing Mass (GeV/c^{2}))^{2}; Q^{2}_{DA} (GeV^{2}); Counts/bin", 200, -25, 25, 160, 0, 40);

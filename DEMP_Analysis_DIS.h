@@ -85,9 +85,7 @@ void ePIC_Plot(Double_t TextXPos, Double_t TextYPos, Double_t LogoXPos, Double_t
   Text_com.SetTextFont(42);
   Text_com.SetTextAlign(13);  //align at top
   Text_com.DrawLatexNDC(TextXPos,TextYPos-0.04,Form("e+p, %s(e)x%s(p)", ((TObjString *)((BeamE.Tokenize("x"))->At(0)))->String().Data(), ((TObjString *)((BeamE.Tokenize("x"))->At(1)))->String().Data()));
-  Text_com.DrawLatexNDC(TextXPos,TextYPos-0.08,"25.10.2 Campaign");
-  Text_com.DrawLatexNDC(TextXPos,TextYPos-0.12,"DEMPgen 1.2.4");
-  Text_com.DrawLatexNDC(TextXPos,TextYPos-0.16,"DEMP ep#rightarrow e'n#pi^{+}");
+  Text_com.DrawLatexNDC(TextXPos,TextYPos-0.08,"Pythia6 DIS Sample");
   TLatex Text_ePIC;
   Text_ePIC.SetTextSize(0.04);
   Text_ePIC.SetTextFont(62);
@@ -1040,26 +1038,26 @@ void WritePlotsKin_DIS(TString InBeamE, Bool_t EventDists, Bool_t Kin, Bool_t ZD
     c_DeltaRotThetaRotPhi_NoCuts->SetLogz();
     c_DeltaRotThetaRotPhi_NoCuts->Print(Form("%s/%s_DeltaRotThetaRotPhi_NoCuts.png", OutDir, InBeamE.Data()));
 
-    tmpHist2D = ((TH2D*)gDirectory->FindObject("h2_DeltaRotThetaRotPhi_Reco_NoCuts"));
+    tmpHist2D = ((TH2D*)gDirectory->FindObject("h2_DeltaRotThetaRotPhi_Reco_NoCuts_v2"));
     TCanvas* c_DeltaRotThetaRotPhi_NoCuts_v2 = new TCanvas("c_DeltaRotThetaRotPhi_NoCuts_v2", "#Delta#theta^{*} vs #Delta#phi^{*} No Cuts", 100, 0, 2560, 1920);
     tmpHist2D->SetTitle("");
     tmpHist2D->Draw("colz");
-    TLine *ThetaLow = new TLine(ZDCDeltaTheta_Min, -100, ZDCDeltaTheta_Min, 100);
+    TLine *ThetaLow = new TLine(ZDCDeltaTheta_Min, -180, ZDCDeltaTheta_Min, 180);
     ThetaLow->SetLineColor(kBlack);
     ThetaLow->SetLineWidth(8);
     ThetaLow->SetLineStyle(kDashed);
     ThetaLow->Draw("same");
-    TLine *ThetaHigh = new TLine(ZDCDeltaTheta_Max, -100, ZDCDeltaTheta_Max, 100);
+    TLine *ThetaHigh = new TLine(ZDCDeltaTheta_Max, -180, ZDCDeltaTheta_Max, 180);
     ThetaHigh->SetLineColor(kBlack);
     ThetaHigh->SetLineWidth(8);
     ThetaHigh->SetLineStyle(kDashed);
     ThetaHigh->Draw("same");
-    TLine *PhiLow = new TLine(-1, ZDCDeltaPhi_Min, 1, ZDCDeltaPhi_Min);
+    TLine *PhiLow = new TLine(-5, ZDCDeltaPhi_Min, 5, ZDCDeltaPhi_Min);
     PhiLow->SetLineColor(kBlack);
     PhiLow->SetLineWidth(8);
     PhiLow->SetLineStyle(kDashed);
     PhiLow->Draw("same");
-    TLine *PhiHigh = new TLine(-1, ZDCDeltaPhi_Max, 1, ZDCDeltaPhi_Max);
+    TLine *PhiHigh = new TLine(-5, ZDCDeltaPhi_Max, 5, ZDCDeltaPhi_Max);
     PhiHigh->SetLineColor(kBlack);
     PhiHigh->SetLineWidth(8) ;
     PhiHigh->SetLineStyle(kDashed);

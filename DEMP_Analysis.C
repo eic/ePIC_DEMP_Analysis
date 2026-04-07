@@ -985,7 +985,13 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
   // If simulation campaign files used, find campaign files and use these instead
   else if(CampaignFiles == kTRUE){
     if (part == "Pi+") part = "pi+";
-    TString CampaignDirBase = Form("/volatile/eic/EPIC/RECO/%s.%s.0/epic_craterlake/EXCLUSIVE/DEMP/DEMPgen-1.2.4", (TString(((TObjString *)(Date.Tokenize("_"))->At(2))->String()).Remove(0,2)).Data(), (TString(((TObjString *)(Date.Tokenize("_"))->At(1))->String())).Data());
+    TString CampaignDirBase;
+    if(strcmp(((TString(((TObjString *)(Date.Tokenize("_"))->At(1))->String())).Data()), "10")  == 0){
+      CampaignDirBase = Form("/volatile/eic/EPIC/RECO/%s.%s.2/epic_craterlake/EXCLUSIVE/DEMP/DEMPgen-1.2.4", (TString(((TObjString *)(Date.Tokenize("_"))->At(2))->String()).Remove(0,2)).Data(), (TString(((TObjString *)(Date.Tokenize("_"))->At(1))->String())).Data());
+    }
+    else{
+      CampaignDirBase = Form("/volatile/eic/EPIC/RECO/%s.%s.1/epic_craterlake/EXCLUSIVE/DEMP/DEMPgen-1.2.4", (TString(((TObjString *)(Date.Tokenize("_"))->At(2))->String()).Remove(0,2)).Data(), (TString(((TObjString *)(Date.Tokenize("_"))->At(1))->String())).Data());
+    }
     TString CampaignDirs[3] = {Form("%s/%ix%i/q2_3_10/%s/", CampaignDirBase.Data(), ((TObjString *)((BeamE.Tokenize("on"))->At(0)))->String().Atoi(), ((TObjString *)((BeamE.Tokenize("on"))->At(1)))->String().Atoi(), part.Data()), Form("%s/%ix%i/q2_10_20/%s/", CampaignDirBase.Data(), ((TObjString *)((BeamE.Tokenize("on"))->At(0)))->String().Atoi(), ((TObjString *)((BeamE.Tokenize("on"))->At(1)))->String().Atoi(), part.Data()), Form("%s/%ix%i/q2_20_35/%s/", CampaignDirBase.Data(), ((TObjString *)((BeamE.Tokenize("on"))->At(0)))->String().Atoi(), ((TObjString *)((BeamE.Tokenize("on"))->At(1)))->String().Atoi(), part.Data())};
     for(Int_t i = 0; i < 3; i++){
       TSystemDirectory dir(CampaignDirs[i], CampaignDirs[i]);
@@ -1069,7 +1075,12 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
   TTreeReaderArray<int> Sim_Assoc(tree_reader, "_ReconstructedParticleAssociations_sim.index");
   TTreeReaderArray<int> ChargedRec_Assoc(tree_reader, "_ReconstructedChargedParticleAssociations_rec.index");
   TTreeReaderArray<int> ChargedSim_Assoc(tree_reader, "_ReconstructedChargedParticleAssociations_sim.index");
-
+  // Inclusive kinematics branches for comparison
+  TTreeReaderArray<float> InclKin_Q2Elec(tree_reader, "InclusiveKinematicsElectron.Q2");
+  TTreeReaderArray<float> InclKin_Q2DA(tree_reader, "InclusiveKinematicsDA.Q2");
+  TTreeReaderArray<float> InclKin_Q2JB(tree_reader, "InclusiveKinematicsJB.Q2");
+  TTreeReaderArray<float> InclKin_Q2Sigma(tree_reader, "InclusiveKinematicsSigma.Q2");
+  
   TString OutDir;
   if(CampaignFiles == kFALSE){
     OutDir = Form("%s_%s_%s_%s_Results", part.Data(), BeamE.Data(), Date.Data(), BeamConfig.Data());
@@ -1081,7 +1092,12 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
     }
   }
   else if(CampaignFiles == kTRUE){
-    OutDir = Form("SimCampaign_%s.%s.2_Output_%s_%s_%d_%d_%d", (TString(((TObjString *)(Date.Tokenize("_"))->At(2))->String()).Remove(0,2)).Data(), (TString(((TObjString *)(Date.Tokenize("_"))->At(1))->String())).Data(), BeamE.Data(), part.Data(), ExecDate.GetDay(), ExecDate.GetMonth(), ExecDate.GetYear());
+    if(strcmp(((TString(((TObjString *)(Date.Tokenize("_"))->At(1))->String())).Data()), "10")  == 0){
+      OutDir = Form("SimCampaign_%s.%s.2_Output_%s_%s_%d_%d_%d", (TString(((TObjString *)(Date.Tokenize("_"))->At(2))->String()).Remove(0,2)).Data(), (TString(((TObjString *)(Date.Tokenize("_"))->At(1))->String())).Data(), BeamE.Data(), part.Data(), ExecDate.GetDay(), ExecDate.GetMonth(), ExecDate.GetYear());
+    } 
+    else{
+      OutDir = Form("SimCampaign_%s.%s.1_Output_%s_%s_%d_%d_%d", (TString(((TObjString *)(Date.Tokenize("_"))->At(2))->String()).Remove(0,2)).Data(), (TString(((TObjString *)(Date.Tokenize("_"))->At(1))->String())).Data(), BeamE.Data(), part.Data(), ExecDate.GetDay(), ExecDate.GetMonth(), ExecDate.GetYear());
+    }
     if(gSystem->AccessPathName(OutDir) == kTRUE){
       gSystem->mkdir(OutDir);
     }
@@ -1110,7 +1126,7 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
   //Define histograms using BeamE value and series of true false flags
   DefHists(BeamE, EventDistPlots, KinPlots, ZDCPlots, B0Plots, QAPlots, ResultsPlots);
 
-  Int_t EscapeEvent = 10000;
+  Int_t EscapeEvent = 1000;
   cout << "Processing - " << nEntries << " events" << endl;
   while(tree_reader.Next()) { // Loop over all events
     EventCounter++;
@@ -1118,8 +1134,8 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
       cout << "Processed " << setw(4) << ceil(((1.0*EventCounter)/(1.0*nEntries))*100.0) << " % of events - " << EventCounter << endl;
     }
     // if (EventCounter > EscapeEvent){
-    //   continue;
-    // }
+    //    continue;
+    //  }
     Good_eSc_Clust = kFALSE, Good_FECal_Clust = kFALSE, Good_BECal_Clust = kFALSE, Good_eSc_Track = kFALSE, Good_Pi_Track = kFALSE, Good_nRec = kFALSE, nZDCHit = kFALSE, nB0Hit = kFALSE, DEMP_PassCuts = kFALSE;
     nElecCandidates = 0; nPionCandidates = 0; nNeutCandidates = 0;
     gDirectory->cd("EventDists/MC");
@@ -1430,6 +1446,13 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
       if(KinPlots == kTRUE){
 	FillDEMPAccept_Kin_NoCuts(ZDCPlots, nZDCHit, B0Plots, nB0Hit, weight[0]);
       }
+      if(nZDCHit == kTRUE){
+	gDirectory->cd("EventDists/Reco");
+	FillHist1D("h1_ZDC_nPhi", Vec_n_Rec.Phi()*TMath::RadToDeg(), weight[0]);
+	FillHist1D("h1_ZDC_nPhiRot", Vec_nRot_Rec.Phi()*TMath::RadToDeg(), weight[0]);
+	gDirectory->cd("../../");
+      }
+      //cout << "Elec: " << InclKin_Q2Elec[0] << "  " << Q2_Rec << " DA: " << InclKin_Q2DA[0] << "  " << Q2_DA << " JB: " << InclKin_Q2JB[0] << "  " << Q2_JB << " Sigma: " << InclKin_Q2Sigma[0] << "  " << Q2_Sig << endl;
       if (Q2_DA > 5 && Q2_DA < 35){ //Cut on reconstructed Q2 - Double angle (DA) method - This method appears to work best
 	Calculate_t_DEMPRec(Vec_eSc_Rec, Vec_Pi_Rec, Vec_n_Rec, Vec_n_RecCorr, Vec_e_beam, Vec_p_beam); // Calculate -t
 	nTheta_Diff = (Vec_PMiss_Rec.Theta() - Vec_n_Rec.Theta())*TMath::RadToDeg();
