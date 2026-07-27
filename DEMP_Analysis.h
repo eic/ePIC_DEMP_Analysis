@@ -120,7 +120,7 @@ void ePIC_Plot(Double_t TextXPos, Double_t TextYPos, Double_t LogoXPos, Double_t
   Text_com.SetTextFont(42);
   Text_com.SetTextAlign(13);  //align at top
   Text_com.DrawLatexNDC(TextXPos,TextYPos-0.04,Form("e+p, %s(e)x%s(p)", ((TObjString *)((BeamE.Tokenize("on"))->At(0)))->String().Data(), ((TObjString *)((BeamE.Tokenize("on"))->At(1)))->String().Data()));
-  Text_com.DrawLatexNDC(TextXPos,TextYPos-0.08,"25.12.0 Campaign");
+  Text_com.DrawLatexNDC(TextXPos,TextYPos-0.08,"26.07.1 Campaign");
   Text_com.DrawLatexNDC(TextXPos,TextYPos-0.12,"DEMPgen 1.2.4");
   Text_com.DrawLatexNDC(TextXPos,TextYPos-0.16,"DEMP ep#rightarrow e'n#pi^{+}");
   TLatex Text_ePIC;
@@ -245,11 +245,11 @@ void Calculate_t_DEMPRec(PtEtaPhiMVector eSc_Rec, PxPyPzEVector pi_Rec, PxPyPzEV
 // Define set of cut values, check input and return appropriate cut values
 void SetCutVals(Double_t Elec_Beam_E, Double_t Hadron_Beam_E){
 
-  Double_t EExpectedVals[3]={5,10,18};
+  Double_t EExpectedVals[4]={5,9,10,18};
   Double_t HExpectedVals[5]={41,100,130,250,275};
 
   // Check electron beam input value, set to closest if not exactly equal. Forces sensible values
-  if(Elec_Beam_E != 5 | Elec_Beam_E != 10 | Elec_Beam_E != 18 ){
+  if(Elec_Beam_E != 5 | Elec_Beam_E != 9 | Elec_Beam_E != 10 | Elec_Beam_E != 18 ){
     Double_t tmpE = EExpectedVals[0];
     Double_t diff = abs(Elec_Beam_E - tmpE);
     for(Int_t i = 0; i < 5; i++){
