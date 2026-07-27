@@ -31,7 +31,7 @@ void ePIC_Plot(Double_t TextXPos, Double_t TextYPos, Double_t LogoXPos, Double_t
   Text_com.SetTextFont(42);
   Text_com.SetTextAlign(13);  //align at top
   Text_com.DrawLatexNDC(TextXPos,TextYPos-0.04,Form("e+p, %s(e)x%s(p)", ((TObjString *)((BeamE.Tokenize("on"))->At(0)))->String().Data(), ((TObjString *)((BeamE.Tokenize("on"))->At(1)))->String().Data()));
-  Text_com.DrawLatexNDC(TextXPos,TextYPos-0.08,"25.10.2 Campaign");
+  Text_com.DrawLatexNDC(TextXPos,TextYPos-0.08,"26.04.1 Campaign");
   Text_com.DrawLatexNDC(TextXPos,TextYPos-0.12,"DEMPgen 1.2.4");
   Text_com.DrawLatexNDC(TextXPos,TextYPos-0.16,"DEMP ep#rightarrow e'n#pi^{+}");
   TLatex Text_ePIC;
@@ -136,30 +136,6 @@ void EDT_Early_Science_Plots(string InFilename = "", TString InBeamE =""){
   ePIC_Plot(0.18, 0.88, 0.87, 0.8, InBeamE);  
   c_DeltaTheta->Print(Output_Name+"_Fig1.pdf");
   c_DeltaTheta->Print(Output_Name+"_Fig1.png");
-  // Figure 2
-  TCanvas *c_tDist = new TCanvas("c_tDist", "t Distribution", 100, 0, 2560, 1920);
-  tMC_Dist->SetMarkerColor(TColor::GetColor(kp6[0].Data())); tMC_Dist->SetLineColor(TColor::GetColor(kp6[0].Data()));
-  tMC_Dist->GetXaxis()->SetRangeUser(0, 0.5);
-  tMC_Dist->GetXaxis()->SetTitleOffset(1);
-  tMC_Dist->GetXaxis()->SetTitle("Momentum Transfer, -t [GeV^{2}]");
-  tMC_Dist->GetYaxis()->SetTitle("Rate/(0.02 GeV^{2}) [Hz]");
-  tMC_Dist->Draw("Histerr");
-  tResult_Dist->SetMarkerColor(TColor::GetColor(kp6[4].Data())); tResult_Dist->SetLineColor(TColor::GetColor(kp6[4].Data()));
-  tResult_Scaled_Dist->SetMarkerColor(TColor::GetColor(kp6[3].Data())); tResult_Scaled_Dist->SetLineColor(TColor::GetColor(kp6[3].Data()));
-  tMCResult_Dist->SetMarkerColor(TColor::GetColor(kp6[2].Data())); tMCResult_Dist->SetLineColor(TColor::GetColor(kp6[2].Data()));
-  tResult_Dist->Draw("Samehisterr");
-  tResult_Scaled_Dist->Draw("Samehisterr");
-  tMCResult_Dist->Draw("samehisterr");
-  TLegend *t_Legend = new TLegend(0.6, 0.5, 0.8, 0.7);
-  t_Legend->SetTextSize(0.04);
-  t_Legend->AddEntry(tMC_Dist, "MC Truth", "l");
-  t_Legend->AddEntry(tResult_Dist, "Reco Raw", "l");
-  t_Legend->AddEntry(tResult_Scaled_Dist, "Reco Corr", "l");
-  t_Legend->AddEntry(tMCResult_Dist, "MC Accept", "l");
-  t_Legend->Draw("SAME");
-  ePIC_Plot(0.35, 0.88, 0.87, 0.8, InBeamE);  
-  c_tDist->Print(Output_Name+"_Fig2.pdf");
-  c_tDist->Print(Output_Name+"_Fig2.png");
 
   TFile *OutFile = new TFile(Output_Name+".root", "RECREATE");
   DeltaThetaStar_Dist->Write();

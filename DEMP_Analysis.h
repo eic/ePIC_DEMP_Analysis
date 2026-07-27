@@ -1281,6 +1281,16 @@ void WritePlotsQA(TString OutDir, TString InBeamE, TString InDate, TString InBea
     Leg_tComp->Draw("SAME");
     ePIC_Plot(0.18, 0.88, 0.85, 0.8, InBeamE);
     c_tComp->Print(Form("%s/PaperPlots/%s_tComp.png", OutDir.Data(), InBeamE.Data()));
+    TCanvas* c_teXBABE_Res = new TCanvas("c_teXBABE_Res", "-t Reconsturction method comparison", 100, 0, 2560, 1920);
+    tmpHist1D = ((TH1D*)gDirectory->FindObject("h1_teXBABE_Res_QA_ZDC"));
+    tmpHist1D->SetFillColorAlpha(kP6Violet, 0.9);
+    tmpHist1D->GetXaxis()->SetTitle("(t - t_{MC})/t_{MC} (%)");
+    tmpHist1D->GetXaxis()->SetTitleOffset(1.3);
+    tmpHist1D->GetYaxis()->SetTitleOffset(1.4);
+    tmpHist1D->SetTitle("");
+    tmpHist1D->Draw("HIST");
+    ePIC_Plot(0.18, 0.88, 0.85, 0.8, InBeamE);
+    c_teXBABE_Res->Print(Form("%s/PaperPlots/%s_teXBABE_Res.png", OutDir.Data(), InBeamE.Data()));
     TLegend* Leg_tComp_Abs = new TLegend (0.6, 0.72, 0.85, 0.9);
     Leg_tComp_Abs->SetBorderSize(0);Leg_tComp_Abs->SetFillStyle(0);
     TCanvas* c_tComp_Abs = new TCanvas("c_tComp_Abs", "-t Reconsturction method comparison", 100, 0, 2560, 1920);

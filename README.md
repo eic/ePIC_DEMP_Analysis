@@ -12,4 +12,4 @@ root -l DEMP_Analysis.C
 
 Note that this script looks for input files under "InputFiles" in this directory. The intention is that this is a sym link to a folder containing your files -
 
-ln -s YOUR_DIRECTORY_PATH InputFiles
+ln -s YOUR_DIRECTORY_PATH InputFilesx
