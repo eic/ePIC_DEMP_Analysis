@@ -1050,14 +1050,14 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
   TTreeReaderArray<float> BECalY = {tree_reader, "EcalBarrelClusters.position.y"};
   TTreeReaderArray<float> BECalZ = {tree_reader, "EcalBarrelClusters.position.z"};
   // ZDC Neutrons
-  TTreeReaderArray<float> neutE(tree_reader, "ReconstructedFarForwardZDCNeutrals.energy");
-  TTreeReaderArray<float> neutMomX(tree_reader, "ReconstructedFarForwardZDCNeutrals.momentum.x");
-  TTreeReaderArray<float> neutMomY(tree_reader, "ReconstructedFarForwardZDCNeutrals.momentum.y");
-  TTreeReaderArray<float> neutMomZ(tree_reader, "ReconstructedFarForwardZDCNeutrals.momentum.z");
-  TTreeReaderArray<float> neutPosX(tree_reader, "ReconstructedFarForwardZDCNeutrals.referencePoint.x");
-  TTreeReaderArray<float> neutPosY(tree_reader, "ReconstructedFarForwardZDCNeutrals.referencePoint.y");
-  TTreeReaderArray<float> neutPosZ(tree_reader, "ReconstructedFarForwardZDCNeutrals.referencePoint.z");
-  TTreeReaderArray<unsigned int> neutClus(tree_reader, "ReconstructedFarForwardZDCNeutrals.clusters_end");
+  TTreeReaderArray<float> neutE(tree_reader, "ReconstructedHcalFarForwardZDCNeutrals.energy");
+  TTreeReaderArray<float> neutMomX(tree_reader, "ReconstructedHcalFarForwardZDCNeutrals.momentum.x");
+  TTreeReaderArray<float> neutMomY(tree_reader, "ReconstructedHcalFarForwardZDCNeutrals.momentum.y");
+  TTreeReaderArray<float> neutMomZ(tree_reader, "ReconstructedHcalFarForwardZDCNeutrals.momentum.z");
+  TTreeReaderArray<float> neutPosX(tree_reader, "ReconstructedHcalFarForwardZDCNeutrals.referencePoint.x");
+  TTreeReaderArray<float> neutPosY(tree_reader, "ReconstructedHcalFarForwardZDCNeutrals.referencePoint.y");
+  TTreeReaderArray<float> neutPosZ(tree_reader, "ReconstructedHcalFarForwardZDCNeutrals.referencePoint.z");
+  TTreeReaderArray<unsigned int> neutClus(tree_reader, "ReconstructedHcalFarForwardZDCNeutrals.clusters_end");
   // B0ECalClusters
   TTreeReaderArray<float> PosX_B0(tree_reader, "B0ECalClusters.position.x");
   TTreeReaderArray<float> PosY_B0(tree_reader, "B0ECalClusters.position.y");
@@ -1111,7 +1111,7 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
   Bool_t EventDistPlots = kTRUE;
   Bool_t KinPlots = kTRUE;
   Bool_t ZDCPlots = kTRUE;
-  Bool_t B0Plots = kTRUE;
+  Bool_t B0Plots = kFALSE;
   Bool_t QAPlots = kTRUE;
   Bool_t ResultsPlots = kTRUE;
   Int_t nElecCandidates, nPionCandidates, nNeutCandidates;
@@ -1429,7 +1429,9 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
       FillEffAccept(Vec_eSc_MC, Vec_Pi_MC, Vec_n_MC, weight[0], Good_eSc_Track, Good_Pi_Track, Good_nRec, nZDCHit, nB0Hit);
     }
     // Now, check for coin events, calculate quantities and fill relevant histograms
-    if ( Good_eSc_Track == kTRUE && Good_Pi_Track == kTRUE && Good_nRec == kTRUE  && nElecCandidates == 1 && nPionCandidates == 1 && nNeutCandidates ==1 ){ // For now, enforce 1 candidate particle (of each type) per event
+    //cout << "e': " << Good_eSc_Track << " Pi : " << Good_Pi_Track << " n : " << Good_nRec << endl;
+    //if ( Good_eSc_Track == kTRUE && Good_Pi_Track == kTRUE && Good_nRec == kTRUE){
+    if ( Good_eSc_Track == kTRUE && Good_Pi_Track == kTRUE && Good_nRec == kTRUE  && nElecCandidates == 1 && nPionCandidates == 1 && nNeutCandidates == 1 ){ // For now, enforce 1 candidate particle (of each type) per event
       CalculateBasicKinematics_DEMPRec(Vec_eSc_Rec, Vec_Pi_Rec, Vec_e_beam, Vec_p_beam); // Calculate Q2/W/eps/y/x for reconstructed DEMP events. Calculate some quantities multiple ways
       CorrectNeutronTrack(Vec_eSc_Rec, Vec_Pi_Rec, Vec_n_Rec, Vec_e_beam, Vec_p_beam); // Calculate the corrected neutron track, also sets PMiss/PMissRot
       CalculateKinematics_Q2Alt_DEMPRec(Vec_eSc_Rec, Vec_Pi_Rec, Vec_n_RecCorr, Vec_e_beam, Vec_p_beam);
@@ -1471,6 +1473,7 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
 	  FillDEMPAccept_tKin_NoCuts(ZDCPlots, nZDCHit, B0Plots, nB0Hit, weight[0]);
 	}
 
+	//if (nZDCHit == kTRUE && t_eXBABE > 0 && t_eXBABE < 1.4 && nRotTheta_Diff > ZDCDeltaTheta_Min && nRotTheta_Diff < ZDCDeltaTheta_Max && nRotPhi_Diff > ZDCDeltaPhi_Min && nRotPhi_Diff < ZDCDeltaPhi_Max && W_Rec > W_Tol  && W_Rec < W_High && SigmaEPz > SigmaEPzTol_Low && SigmaEPz < SigmaEPzTol_High && MMiss < 0.75 && MMiss2 > -1 && y_DA > 0.01){
 	if (nZDCHit == kTRUE && t_eXBABE > 0 && t_eXBABE < 1.4 && nRotTheta_Diff > ZDCDeltaTheta_Min && nRotTheta_Diff < ZDCDeltaTheta_Max && nRotPhi_Diff > ZDCDeltaPhi_Min && nRotPhi_Diff < ZDCDeltaPhi_Max && W_Rec > W_Tol  && W_Rec < W_High && SigmaEPz > SigmaEPzTol_Low && SigmaEPz < SigmaEPzTol_High && MMiss < 0.75 && MMiss2 > -1 && y_DA > 0.01){
 	  gDirectory->cd("ResultsDists/Exclusive_Paper_Plots");
 	  FillHist1D("h1_Result_DeltaTheta", nRotTheta_Diff, weight[0]);
