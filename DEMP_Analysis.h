@@ -121,7 +121,7 @@ void ePIC_Plot(Double_t TextXPos, Double_t TextYPos, Double_t LogoXPos, Double_t
   Text_com.SetTextAlign(13);  //align at top
   Text_com.DrawLatexNDC(TextXPos,TextYPos-0.04,Form("e+p, %s(e)x%s(p)", ((TObjString *)((BeamE.Tokenize("on"))->At(0)))->String().Data(), ((TObjString *)((BeamE.Tokenize("on"))->At(1)))->String().Data()));
   Text_com.DrawLatexNDC(TextXPos,TextYPos-0.08,"26.07.1 Campaign");
-  Text_com.DrawLatexNDC(TextXPos,TextYPos-0.12,"DEMPgen 1.2.4");
+  Text_com.DrawLatexNDC(TextXPos,TextYPos-0.12,"DEMPgen 1.2.5");
   Text_com.DrawLatexNDC(TextXPos,TextYPos-0.16,"DEMP ep#rightarrow e'n#pi^{+}");
   TLatex Text_ePIC;
   Text_ePIC.SetTextSize(0.04);

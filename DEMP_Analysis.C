@@ -1057,6 +1057,7 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
   TTreeReaderArray<float> neutPosX(tree_reader, "ReconstructedHcalFarForwardZDCNeutrals.referencePoint.x");
   TTreeReaderArray<float> neutPosY(tree_reader, "ReconstructedHcalFarForwardZDCNeutrals.referencePoint.y");
   TTreeReaderArray<float> neutPosZ(tree_reader, "ReconstructedHcalFarForwardZDCNeutrals.referencePoint.z");
+  TTreeReaderArray<float> ZDCNeutMass(tree_reader, "ReconstructedHcalFarForwardZDCNeutrals.mass");
   TTreeReaderArray<unsigned int> neutClus(tree_reader, "ReconstructedHcalFarForwardZDCNeutrals.clusters_end");
   // B0ECalClusters
   TTreeReaderArray<float> PosX_B0(tree_reader, "B0ECalClusters.position.x");
@@ -1111,7 +1112,7 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
   Bool_t EventDistPlots = kTRUE;
   Bool_t KinPlots = kTRUE;
   Bool_t ZDCPlots = kTRUE;
-  Bool_t B0Plots = kFALSE;
+  Bool_t B0Plots = kTRUE;
   Bool_t QAPlots = kTRUE;
   Bool_t ResultsPlots = kTRUE;
   Int_t nElecCandidates, nPionCandidates, nNeutCandidates;
@@ -1357,6 +1358,9 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
 
     // Check ZDC info to find neutrons
     for(unsigned int i=0; i<neutE.GetSize(); i++) { // Loop over zdc neutrons
+      if(ZDCNeutMass[i] == 0){
+	continue; // Skip any events which reconstruct like they are photons
+      }
       Vec_n_Rec.SetPxPyPzE(neutMomX[i],neutMomY[i],neutMomZ[i], neutE[i]);
       Vec_nRot_Rec = rot*Vec_n_Rec; // Rotation wrt proton axis
       Vec_n_Vertex.SetXYZ(neutPosX[i],neutPosY[i],neutPosZ[i]);
@@ -1430,6 +1434,7 @@ void DEMP_Analysis(TString SimCam = "", TString BeamE = "", TString Date = "", T
     }
     // Now, check for coin events, calculate quantities and fill relevant histograms
     //cout << "e': " << Good_eSc_Track << " Pi : " << Good_Pi_Track << " n : " << Good_nRec << endl;
+    //cout << nNeutCandidates << endl;
     //if ( Good_eSc_Track == kTRUE && Good_Pi_Track == kTRUE && Good_nRec == kTRUE){
     if ( Good_eSc_Track == kTRUE && Good_Pi_Track == kTRUE && Good_nRec == kTRUE  && nElecCandidates == 1 && nPionCandidates == 1 && nNeutCandidates == 1 ){ // For now, enforce 1 candidate particle (of each type) per event
       CalculateBasicKinematics_DEMPRec(Vec_eSc_Rec, Vec_Pi_Rec, Vec_e_beam, Vec_p_beam); // Calculate Q2/W/eps/y/x for reconstructed DEMP events. Calculate some quantities multiple ways
